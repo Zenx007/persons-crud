@@ -1,0 +1,36 @@
+<section class="card" aria-label="Peso ideal">
+  @if (view(); as v) {
+    <p class="value">
+      <span class="value__label">Peso ideal</span>
+      <strong>{{ v.ideal_weight | number: '1.2-2' }}</strong>
+      <span>kg</span>
+    </p>
+
+    <div class="calc">
+      <span class="calc__label">{{ v.sexLabel }}: ({{ v.factor }} × altura) − {{ v.offset }}</span>
+      <span class="calc__expr">
+        ({{ v.factor }} × {{ v.height | number: '1.2-2' }}) − {{ v.offset }} =
+        <strong>{{ v.ideal_weight | number: '1.2-2' }} kg</strong>
+      </span>
+    </div>
+
+    <dl class="stats">
+      <div class="stat">
+        <dt>Altura</dt>
+        <dd>{{ v.height | number: '1.2-2' }} m</dd>
+      </div>
+      <div class="stat">
+        <dt>Peso atual</dt>
+        <dd>{{ v.weight | number: '1.1-2' }} kg</dd>
+      </div>
+    </dl>
+
+    <p class="status" [class.status--equal]="v.status === 'equal'">
+      @switch (v.status) {
+        @case ('equal') { Peso atual igual ao peso ideal. }
+        @case ('above') { {{ v.gap | number: '1.2-2' }} kg acima do peso ideal. }
+        @default { {{ v.gap | number: '1.2-2' }} kg abaixo do peso ideal. }
+      }
+    </p>
+  }
+</section>

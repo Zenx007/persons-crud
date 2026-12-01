@@ -1,0 +1,27 @@
+[project]
+name = "gth-persons-api"
+version = "1.0.0"
+description = "API de Pessoas - teste técnico Global Tech Holding"
+requires-python = ">=3.12"
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "config.settings"
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
+markers = ["integration: testes que usam o PostgreSQL"]
+filterwarnings = ["ignore::DeprecationWarning:pydantic._internal._config"]
+
+[tool.coverage.run]
+source = ["src"]
+omit = ["src/infrastructure/migrations/*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+ignore = ["B008"]
+
+[tool.ruff.lint.per-file-ignores]
+"src/infrastructure/migrations/*" = ["E501", "I"]

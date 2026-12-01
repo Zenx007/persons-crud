@@ -1,0 +1,51 @@
+<form class="person-form" [formGroup]="form()" novalidate (submit)="$event.preventDefault()">
+  <div class="field field--full">
+    <label for="name">Nome</label>
+    <input id="name" type="text" formControlName="name" placeholder="Ex.: Maria Silva"
+           [class.invalid]="errorFor('name')" autocomplete="name" />
+    @if (errorFor('name'); as msg) { <small class="error">{{ msg }}</small> }
+  </div>
+
+  <div class="field">
+    <label for="cpf">CPF</label>
+    <input id="cpf" type="text" formControlName="cpf" appCpfMask placeholder="000.000.000-00"
+           [class.invalid]="errorFor('cpf')" />
+    @if (errorFor('cpf'); as msg) { <small class="error">{{ msg }}</small> }
+  </div>
+
+  <div class="field">
+    <label for="birthDate">Data de nascimento</label>
+    <input id="birthDate" type="date" formControlName="birthDate" [min]="limits.minBirthDate" [max]="today"
+           [class.invalid]="errorFor('birthDate')" />
+    @if (errorFor('birthDate'); as msg) { <small class="error">{{ msg }}</small> }
+  </div>
+
+  <fieldset class="field field--full">
+    <legend>Sexo</legend>
+    <div class="segmented" [class.invalid]="errorFor('sex')">
+      <label class="segmented__option">
+        <input type="radio" formControlName="sex" value="M" />
+        <span>Masculino</span>
+      </label>
+      <label class="segmented__option">
+        <input type="radio" formControlName="sex" value="F" />
+        <span>Feminino</span>
+      </label>
+    </div>
+    @if (errorFor('sex'); as msg) { <small class="error">{{ msg }}</small> }
+  </fieldset>
+
+  <div class="field">
+    <label for="height">Altura (m)</label>
+    <input id="height" type="number" formControlName="height" step="0.01" [min]="limits.minHeight" [max]="limits.maxHeight"
+           placeholder="1,75" inputmode="decimal" [class.invalid]="errorFor('height')" />
+    @if (errorFor('height'); as msg) { <small class="error">{{ msg }}</small> }
+  </div>
+
+  <div class="field">
+    <label for="weight">Peso (kg)</label>
+    <input id="weight" type="number" formControlName="weight" step="0.1" [min]="limits.minWeight" [max]="limits.maxWeight"
+           placeholder="70,5" inputmode="decimal" [class.invalid]="errorFor('weight')" />
+    @if (errorFor('weight'); as msg) { <small class="error">{{ msg }}</small> }
+  </div>
+</form>

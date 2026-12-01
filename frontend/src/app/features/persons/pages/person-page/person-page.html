@@ -1,0 +1,88 @@
+<header class="page-header">
+  <div class="brand">
+    <span class="brand__icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24">
+        <circle cx="9" cy="8" r="3.5" />
+        <path d="M2.5 20a6.5 6.5 0 0 1 13 0" />
+        <path d="M16 4.6a3.5 3.5 0 0 1 0 6.8" />
+        <path d="M18.5 14.3A6.5 6.5 0 0 1 21.5 20" />
+      </svg>
+    </span>
+    <div>
+      <h1>Pessoas</h1>
+      <p>{{ subtitle() }}</p>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+  <app-person-list
+    [page]="results()"
+    [summary]="summary()"
+    [selectedId]="selected()?.id ?? null"
+    [query]="query()"
+    [sex]="sex()"
+    [loading]="searching()"
+    (queryChange)="query.set($event)"
+    (searched)="search()"
+    (sexChange)="onSexChange($event)"
+    (selected)="openPerson($event)"
+    (pageChange)="loadPage($event)" />
+
+  <section #editor class="editor" aria-labelledby="editor-title">
+    <header class="editor__header">
+      @if (selected(); as person) {
+        <span class="avatar avatar--lg">{{ initials(person.name) }}</span>
+        <div class="editor__title">
+          <h2 id="editor-title">{{ person.name }}</h2>
+          <p>Registro #{{ person.id }} · {{ ageFrom(person.birth_date) }} anos</p>
+        </div>
+        <span class="badge">Selecionada</span>
+      } @else {
+        <span class="avatar avatar--lg" aria-hidden="true">+</span>
+        <div class="editor__title">
+          <h2 id="editor-title">Dados da pessoa</h2>
+          <p>Preencha e clique em Incluir, ou pesquise e selecione alguém para alterar</p>
+        </div>
+      }
+      <button type="button" class="btn btn--ghost btn--sm" (click)="clear()" [disabled]="busy()">Limpar</button>
+    </header>
+
+    <div class="editor__body">
+      <app-person-form [form]="form" [submitted]="submitted()" />
+    </div>
+
+    <footer class="editor__footer" role="toolbar" aria-label="Ações">
+      <button type="button" class="btn btn--danger-text" (click)="requestDelete()"
+              [disabled]="busy() || !hasSelection()">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3" />
+        </svg>
+        Excluir
+      </button>
+      <div class="editor__actions">
+        <button type="button" class="btn btn--outline" (click)="calculateIdealWeight()"
+                [disabled]="busy() || !hasSelection()">
+          Peso ideal
+        </button>
+        <button type="button" class="btn btn--outline" (click)="update()"
+                [disabled]="busy() || !hasSelection()">
+          Alterar
+        </button>
+        <button type="button" class="btn btn--primary" (click)="create()" [disabled]="busy()">
+          Incluir
+        </button>
+      </div>
+    </footer>
+  </section>
+</div>
+
+<app-ideal-weight-dialog [result]="idealWeight()" (closed)="idealWeight.set(null)" />
+
+<app-confirm-dialog
+  [open]="confirmingDelete()"
+  title="Excluir pessoa"
+  [message]="'Deseja realmente excluir ' + (selected()?.name ?? '') + '? Esta ação não pode ser desfeita.'"
+  confirmLabel="Excluir"
+  (confirmed)="confirmDelete()"
+  (cancelled)="confirmingDelete.set(false)" />
